@@ -225,7 +225,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     label: "Flask",
     shortDescription: "Lightweight REST APIs for sensor and IoT data.",
     color: "#ffffff",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg",
+    icon: "https://cdn.simpleicons.org/flask/ffffff",
   },
   [SkillNames.CHARTJS]: {
     id: 20,
@@ -265,7 +265,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     label: "MicroPython",
     shortDescription: "Firmware for BBC micro:bit sensor nodes.",
     color: "#2b2728",
-    icon: "https://cdn.simpleicons.org/micropython/2B2728",
+    icon: "https://cdn.simpleicons.org/micropython/ffffff",
   },
 };
 
