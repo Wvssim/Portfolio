@@ -18,6 +18,12 @@ export enum SkillNames {
   DOCKER = "docker",
   GIT = "git",
   LANGCHAIN = "langchain",
+  FLASK = "flask",
+  CHARTJS = "chartjs",
+  STREAMLIT = "streamlit",
+  STRIPE = "stripe",
+  SUPABASE = "supabase",
+  MICROPYTHON = "micropython",
 }
 
 export type Skill = {
@@ -212,6 +218,54 @@ export const SKILLS: Record<SkillNames, Skill> = {
     icon: "https://cdn.simpleicons.org/langchain/1C3C3C",
     keyboardIcon: "/assets/keyboard/logos/langchain.svg",
     keyboardColor: "#1c3c3c",
+  },
+  [SkillNames.FLASK]: {
+    id: 19,
+    name: "flask",
+    label: "Flask",
+    shortDescription: "Lightweight REST APIs for sensor and IoT data.",
+    color: "#ffffff",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg",
+  },
+  [SkillNames.CHARTJS]: {
+    id: 20,
+    name: "chartjs",
+    label: "Chart.js",
+    shortDescription: "Real-time dashboards for sensor and metrics data.",
+    color: "#ff6384",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chartjs/chartjs-original.svg",
+  },
+  [SkillNames.STREAMLIT]: {
+    id: 21,
+    name: "streamlit",
+    label: "Streamlit",
+    shortDescription: "Quick interactive UIs for Python data and AI tools.",
+    color: "#ff4b4b",
+    icon: "https://cdn.simpleicons.org/streamlit/FF4B4B",
+  },
+  [SkillNames.STRIPE]: {
+    id: 22,
+    name: "stripe",
+    label: "Stripe",
+    shortDescription: "Payment flows for checkout and bookings.",
+    color: "#635bff",
+    icon: "https://cdn.simpleicons.org/stripe/635BFF",
+  },
+  [SkillNames.SUPABASE]: {
+    id: 23,
+    name: "supabase",
+    label: "Supabase",
+    shortDescription: "Postgres, auth and row-level security, managed.",
+    color: "#3ecf8e",
+    icon: "https://cdn.simpleicons.org/supabase/3ECF8E",
+  },
+  [SkillNames.MICROPYTHON]: {
+    id: 24,
+    name: "micropython",
+    label: "MicroPython",
+    shortDescription: "Firmware for BBC micro:bit sensor nodes.",
+    color: "#2b2728",
+    icon: "https://cdn.simpleicons.org/micropython/2B2728",
   },
 };
 

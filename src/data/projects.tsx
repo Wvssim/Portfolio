@@ -27,7 +27,7 @@ export const PROJECTS: Project[] = [
     screenshots: [],
     skills: {
       frontend: [s(SkillNames.NEXTJS), s(SkillNames.TS), s(SkillNames.TAILWIND)],
-      backend: [s(SkillNames.POSTGRES)],
+      backend: [s(SkillNames.SUPABASE), s(SkillNames.POSTGRES)],
     },
     content: (
       <>
@@ -53,8 +53,8 @@ export const PROJECTS: Project[] = [
     src: withBasePath("/assets/projects-screenshots/smart-irrigation.jpg"),
     screenshots: [],
     skills: {
-      frontend: [s(SkillNames.PYTHON)],
-      backend: [s(SkillNames.MONGODB)],
+      frontend: [s(SkillNames.CHARTJS)],
+      backend: [s(SkillNames.PYTHON), s(SkillNames.FLASK), s(SkillNames.MONGODB), s(SkillNames.MICROPYTHON)],
     },
     content: (
       <>
@@ -78,8 +78,8 @@ export const PROJECTS: Project[] = [
     src: withBasePath("/assets/projects-screenshots/emsi-chatbot.jpg"),
     screenshots: [],
     skills: {
-      frontend: [s(SkillNames.PYTHON)],
-      backend: [s(SkillNames.LANGCHAIN)],
+      frontend: [s(SkillNames.STREAMLIT)],
+      backend: [s(SkillNames.PYTHON), s(SkillNames.LANGCHAIN)],
     },
     content: (
       <>
@@ -104,8 +104,8 @@ export const PROJECTS: Project[] = [
     src: withBasePath("/assets/projects-screenshots/luminos-cinemas.jpg"),
     screenshots: [],
     skills: {
-      frontend: [s(SkillNames.NEXTJS), s(SkillNames.TS)],
-      backend: [s(SkillNames.POSTGRES)],
+      frontend: [s(SkillNames.NEXTJS), s(SkillNames.TS), s(SkillNames.TAILWIND)],
+      backend: [s(SkillNames.SUPABASE), s(SkillNames.POSTGRES), s(SkillNames.STRIPE), s(SkillNames.LANGCHAIN)],
     },
     content: (
       <>
