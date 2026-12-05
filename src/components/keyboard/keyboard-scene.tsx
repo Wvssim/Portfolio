@@ -4,6 +4,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProper
 import { ChibiScene, type ChibiSceneApi, type ScenePointerEvent, type RuntimeEvent } from "@chibi3d/runtime";
 import { SKILLS } from "@/data/constants";
 import { setSceneStatus } from "@/lib/scene-health";
+import { withBasePath } from "@/lib/asset-path";
 import { usePreloader } from "../preloader";
 import { createKeyboardScene, resolveKeyboardAsset, type KeyboardKey, type KeyboardSkill } from "./scene";
 import { createKeyInput, isTypingTarget } from "./input";
@@ -34,7 +35,7 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
   const [selected, setSelected] = useState<KeyboardSkill | null>(null);
   const playSound = useKeyboardSounds();
   const scene = useMemo(() => createKeyboardScene(Object.values(SKILLS).map((skill) => ({
-    ...skill, icon: skill.keyboardIcon ?? skill.icon,
+    ...skill, icon: withBasePath(skill.keyboardIcon ?? skill.icon),
   }))), []);
   const { settings: graphics, markActive } = useAdaptiveGraphics(ready && !isLoading);
   const { shadows, softShadows, ao, bloom, lighting } = graphics;

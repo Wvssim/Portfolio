@@ -12,6 +12,7 @@ import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 
 import { PROJECTS, Project } from "@/data/projects";
+import { withBasePath } from "@/lib/asset-path";
 import { Skill } from "@/data/constants";
 import { SectionHeader } from "./section-header";
 
@@ -60,7 +61,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
             <ScrollingPreview
               src={project.src}
               alt={project.title}
-              bg={`/assets/backgrounds/${project.id}.jpg`}
+              bg={withBasePath(`/assets/backgrounds/${project.id}.jpg`)}
               isHovered={isHovered}
             />
             <div className="absolute w-full h-24 bottom-0 left-0 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none z-10">
@@ -90,12 +91,11 @@ const ProjectCard = ({ project }: { project: Project }) => {
               </div>
               <div className="shrink-0 flex items-center gap-4">
                 {project.github && project.github !== "#" && (
-                  <Link
-                    href={project.github}
-                    target="_blank"
-                    className="text-xs text-muted-foreground hover:text-foreground transition-colors underline underline-offset-2"
-                  >
-                    Source
+                  <Link href={project.github} target="_blank">
+                    <button className="group flex items-center gap-2 bg-secondary text-secondary-foreground text-sm font-medium px-4 py-1.5 rounded-full hover:bg-secondary/80 transition-colors">
+                      Source
+                      <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </button>
                   </Link>
                 )}
                 {project.live && project.live !== "#" && (

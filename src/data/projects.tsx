@@ -1,4 +1,5 @@
 import { SKILLS, SkillNames } from "./constants";
+import { withBasePath } from "@/lib/asset-path";
 
 export type Project = {
   id: string;
@@ -22,7 +23,7 @@ export const PROJECTS: Project[] = [
     id: "swh-negoce",
     category: "Full-Stack · Solo Founder · 2025",
     title: "SWH Négoce — B2B Platform",
-    src: "/assets/seo/og-image.png",
+    src: withBasePath("/assets/projects-screenshots/swh-negoce.jpg"),
     screenshots: [],
     skills: {
       frontend: [s(SkillNames.NEXTJS), s(SkillNames.TS), s(SkillNames.TAILWIND)],
@@ -49,7 +50,7 @@ export const PROJECTS: Project[] = [
     id: "smart-irrigation",
     category: "IoT · Hardware · 2025",
     title: "Smart Irrigation System",
-    src: "/assets/seo/og-image.png",
+    src: withBasePath("/assets/projects-screenshots/smart-irrigation.jpg"),
     screenshots: [],
     skills: {
       frontend: [s(SkillNames.PYTHON)],
@@ -67,13 +68,14 @@ export const PROJECTS: Project[] = [
         </p>
       </>
     ),
-    github: "https://github.com/Wvssim/Smart-Irrigation-System",
+    github: "https://github.com/Wvssim/Smart-Irrigation-System-iot",
+    live: "https://wvssim.github.io/Smart-Irrigation-System-iot/",
   },
   {
     id: "emsi-chatbot",
     category: "AI · RAG Pipeline · 2025",
     title: "EMSI Chatbot",
-    src: "/assets/seo/og-image.png",
+    src: withBasePath("/assets/projects-screenshots/emsi-chatbot.jpg"),
     screenshots: [],
     skills: {
       frontend: [s(SkillNames.PYTHON)],
@@ -93,12 +95,13 @@ export const PROJECTS: Project[] = [
       </>
     ),
     github: "https://github.com/Wvssim/Emsi-rag-assistant",
+    live: "https://wvssim.github.io/Emsi-rag-assistant/",
   },
   {
     id: "luminos-cinemas",
     category: "Full-Stack · 2026",
     title: "Luminos Cinémas",
-    src: "/assets/seo/og-image.png",
+    src: withBasePath("/assets/projects-screenshots/luminos-cinemas.jpg"),
     screenshots: [],
     skills: {
       frontend: [s(SkillNames.NEXTJS), s(SkillNames.TS)],
@@ -116,13 +119,14 @@ export const PROJECTS: Project[] = [
         </p>
       </>
     ),
-    github: "https://github.com/Wvssim",
+    github: "https://github.com/Wvssim/luminos-cinemas",
+    live: "https://wvssim.github.io/luminos-cinemas/",
   },
   {
     id: "flagguesseur",
     category: "Mobile · Android · 2024",
     title: "FlagGuesseur",
-    src: "/assets/seo/og-image.png",
+    src: withBasePath("/assets/projects-screenshots/flagguesseur.png"),
     screenshots: [],
     skills: {
       frontend: [s(SkillNames.KOTLIN)],
