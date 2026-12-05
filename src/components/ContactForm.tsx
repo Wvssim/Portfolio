@@ -9,6 +9,14 @@ import { useToast } from "./ui/use-toast";
 import { Button } from "./ui/button";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
+import { config } from "@/data/config";
+
+// Static export builds (e.g. GitHub Pages) have no /api/send route handler to
+// post to. NEXT_PUBLIC_STATIC_DEMO opts into that mode at build time; the
+// fetch below also flips the same fallback at runtime if the endpoint turns
+// out to be unavailable (e.g. a 404 on a static host), so this stays
+// harmless for the normal Vercel build where the var is never set.
+const STATIC_DEMO = process.env.NEXT_PUBLIC_STATIC_DEMO === "true";
 
 const formSchema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
@@ -24,9 +32,25 @@ const ContactForm = () => {
   const [message, setMessage] = React.useState("");
   const [loading, setLoading] = React.useState(false);
   const [errors, setErrors] = React.useState<FieldErrors>({});
+  // Starts true on a static-demo build; also flips true if a live submit
+  // ever fails, so a dead/missing API route degrades to the mailto link
+  // instead of leaving the user stuck on a form that silently does nothing.
+  const [useMailFallback, setUseMailFallback] = React.useState(STATIC_DEMO);
 
   const { toast } = useToast();
   const router = useRouter();
+
+  const mailtoHref = React.useMemo(() => {
+    const subject = encodeURIComponent("Contact me from portfolio");
+    const bodyLines = [
+      fullName ? `From: ${fullName}` : null,
+      email ? `Email: ${email}` : null,
+      "",
+      message,
+    ].filter((line): line is string => line !== null);
+    const body = encodeURIComponent(bodyLines.join("\n"));
+    return `mailto:${config.email}?subject=${subject}&body=${body}`;
+  }, [fullName, email, message]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -42,6 +66,10 @@ const ContactForm = () => {
       setErrors(fieldErrors);
       return;
     }
+
+    // Already on the mailto fallback (static-demo build, or a previous
+    // live attempt failed) — nothing to POST to, so don't retry the fetch.
+    if (useMailFallback) return;
 
     setLoading(true);
     try {
@@ -69,6 +97,10 @@ const ContactForm = () => {
         clearTimeout(timer);
       }, 1000);
     } catch (err) {
+      // Covers both a real network/API error and a static export where
+      // /api/send doesn't exist at all (fetch either rejects or resolves
+      // with a non-ok, non-JSON response that throws above).
+      setUseMailFallback(true);
       toast({
         title: "Error",
         description: "Something went wrong! Please try again.",
@@ -119,23 +151,33 @@ const ContactForm = () => {
           I&apos;ll never share your data with anyone else. Pinky promise!
         </p>
       </div>
-      <Button
-        disabled={loading}
-        className="bg-gradient-to-br relative group/btn from-black dark:from-zinc-900 dark:to-zinc-900 to-neutral-600 block dark:bg-zinc-800 w-full text-white rounded-md h-10 font-medium shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:shadow-[0px_1px_0px_0px_var(--zinc-800)_inset,0px_-1px_0px_0px_var(--zinc-800)_inset]"
-        type="submit"
-      >
-        {loading ? (
-          <div className="flex items-center justify-center">
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            <p>Please wait</p>
-          </div>
-        ) : (
-          <div className="flex items-center justify-center">
-            Send Message <ChevronRight className="w-4 h-4 ml-4" />
-          </div>
-        )}
-        <BottomGradient />
-      </Button>
+      {useMailFallback ? (
+        <a
+          href={mailtoHref}
+          className="bg-gradient-to-br relative group/btn from-black dark:from-zinc-900 dark:to-zinc-900 to-neutral-600 flex items-center justify-center dark:bg-zinc-800 w-full text-white rounded-md h-10 font-medium shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:shadow-[0px_1px_0px_0px_var(--zinc-800)_inset,0px_-1px_0px_0px_var(--zinc-800)_inset]"
+        >
+          Send via Email <ChevronRight className="w-4 h-4 ml-4" />
+          <BottomGradient />
+        </a>
+      ) : (
+        <Button
+          disabled={loading}
+          className="bg-gradient-to-br relative group/btn from-black dark:from-zinc-900 dark:to-zinc-900 to-neutral-600 block dark:bg-zinc-800 w-full text-white rounded-md h-10 font-medium shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:shadow-[0px_1px_0px_0px_var(--zinc-800)_inset,0px_-1px_0px_0px_var(--zinc-800)_inset]"
+          type="submit"
+        >
+          {loading ? (
+            <div className="flex items-center justify-center">
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <p>Please wait</p>
+            </div>
+          ) : (
+            <div className="flex items-center justify-center">
+              Send Message <ChevronRight className="w-4 h-4 ml-4" />
+            </div>
+          )}
+          <BottomGradient />
+        </Button>
+      )}
     </form>
   );
 };

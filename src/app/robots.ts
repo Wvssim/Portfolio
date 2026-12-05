@@ -1,6 +1,11 @@
 import type { MetadataRoute } from "next";
 import { config } from "@/data/config";
 
+// Already fully static (no request-time data read), so this is a no-op for
+// the normal build; it's required by `output: 'export'` for the GitHub
+// Pages build (see next.config.mjs / scripts/build-pages.mjs).
+export const dynamic = "force-static";
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {

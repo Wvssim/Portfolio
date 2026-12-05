@@ -1,7 +1,24 @@
+// Set only by the GitHub Pages export build (scripts/build-pages.mjs). When
+// unset, every option below this point is unused and the config behaves
+// exactly as it did before static-export support was added.
+const isGithubPagesExport = process.env.GITHUB_PAGES === "true";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  cacheComponents: true,
+  // cacheComponents implies PPR, which Next refuses to combine with
+  // `output: 'export'` ("Invariant: PPR cannot be enabled in export mode").
+  // Only turned off for the GitHub Pages export build; the normal build
+  // keeps cacheComponents: true exactly as before.
+  cacheComponents: !isGithubPagesExport,
+  ...(isGithubPagesExport
+    ? {
+        output: "export",
+        images: { unoptimized: true },
+        basePath: "/Portfolio",
+        assetPrefix: "/Portfolio/",
+      }
+    : {}),
   async headers() {
     return [
       {
