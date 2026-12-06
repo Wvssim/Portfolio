@@ -24,6 +24,10 @@ export enum SkillNames {
   STRIPE = "stripe",
   SUPABASE = "supabase",
   MICROPYTHON = "micropython",
+  KAFKA = "kafka",
+  JMETER = "jmeter",
+  MQTT = "mqtt",
+  POWERBI = "powerbi",
 }
 
 export type Skill = {
@@ -272,6 +276,42 @@ export const SKILLS: Record<SkillNames, Skill> = {
     color: "#2b2728",
     icon: "https://cdn.simpleicons.org/micropython/ffffff",
     keyboardIcon: "/assets/keyboard/logos/micropython.svg",
+  },
+  [SkillNames.KAFKA]: {
+    id: 25,
+    name: "kafka",
+    label: "Kafka",
+    shortDescription: "Event streaming backbone for async microservices.",
+    color: "#231f20",
+    icon: "https://cdn.simpleicons.org/apachekafka/ffffff",
+    keyboardIcon: "/assets/keyboard/logos/kafka.svg",
+  },
+  [SkillNames.JMETER]: {
+    id: 26,
+    name: "jmeter",
+    label: "JMeter",
+    shortDescription: "Load and protocol testing for backend systems.",
+    color: "#d22128",
+    icon: "https://cdn.simpleicons.org/apachejmeter/D22128",
+    keyboardIcon: "/assets/keyboard/logos/jmeter.svg",
+  },
+  [SkillNames.MQTT]: {
+    id: 27,
+    name: "mqtt",
+    label: "MQTT",
+    shortDescription: "Lightweight pub/sub messaging for IoT devices.",
+    color: "#660066",
+    icon: "https://cdn.simpleicons.org/mqtt/660066",
+    keyboardIcon: "/assets/keyboard/logos/mqtt.svg",
+  },
+  [SkillNames.POWERBI]: {
+    id: 28,
+    name: "powerbi",
+    label: "Power BI",
+    shortDescription: "Dimensional modeling, DAX and interactive dashboards.",
+    color: "#f2c811",
+    icon: "https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg",
+    keyboardIcon: "/assets/keyboard/logos/powerbi.svg",
   },
 };
 
