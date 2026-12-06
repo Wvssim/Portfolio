@@ -14,8 +14,24 @@ import { useAdaptiveGraphics } from "./use-adaptive-graphics";
 import { useKeyboardCounts } from "./use-keyboard-counts";
 import { keyWear } from "./wear";
 import { createCounterMotion } from "./counter-motion";
+import { useLanguage } from "@/contexts/language-context";
 
 const SceneCanvas = memo(ChibiScene);
+
+// The 3D keycap heading is extruded geometry from an ASCII-only font (see
+// heading-metrics.json) — diacritics (French é/è) and non-Latin scripts
+// (Arabic) have no glyph data and would break the mesh, so a translated
+// label falls back to the English default unless it's representable as-is.
+const ASCII_PRINTABLE = /^[\x20-\x7E]*$/;
+function toBakedLabel(title: string, desc: string) {
+  const strip = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const safeTitle = strip(title);
+  const safeDesc = strip(desc);
+  if (ASCII_PRINTABLE.test(safeTitle) && ASCII_PRINTABLE.test(safeDesc)) {
+    return { title: safeTitle, desc: safeDesc };
+  }
+  return { title: "Explore my skills", desc: "Hover, tap, or press a key" };
+}
 const SCENE_STYLE: CSSProperties = {
   position: "fixed",
   inset: 0,
@@ -25,6 +41,7 @@ const SCENE_STYLE: CSSProperties = {
 
 export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
   const { isLoading, bypassLoading } = usePreloader();
+  const { t } = useLanguage();
   const api = useRef<ChibiSceneApi>(null);
   const failed = useRef(false);
   const motion = useRef<ReturnType<typeof createKeyboardMotion> | null>(null);
@@ -36,7 +53,7 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
   const playSound = useKeyboardSounds();
   const scene = useMemo(() => createKeyboardScene(Object.values(SKILLS).map((skill) => ({
     ...skill, icon: withBasePath(skill.keyboardIcon ?? skill.icon),
-  }))), []);
+  })), 6, toBakedLabel(t("skills", "keyboardDefaultLabel"), t("skills", "keyboardDefaultDesc"))), [t]);
   const { settings: graphics, markActive } = useAdaptiveGraphics(ready && !isLoading);
   const { shadows, softShadows, ao, bloom, lighting } = graphics;
   const environment = useMemo(() => ({
@@ -192,9 +209,9 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
         <div className="pointer-events-none fixed inset-x-4 bottom-8 z-20 text-center text-foreground">
           <p className="sr-only">{available ? `${total.toLocaleString("en-US")} keyboard presses by all visitors` : "Shared keyboard count unavailable"}</p>
           <div aria-live="polite" className="sr-only">
-            <p className="text-xl font-semibold">{selected?.label ?? "Explore my skills"}</p>
+            <p className="text-xl font-semibold">{selected?.label ?? t("skills", "keyboardDefaultLabel")}</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              {selected?.shortDescription ?? "Hover, tap, or press a key"}
+              {selected?.shortDescription ?? t("skills", "keyboardDefaultDesc")}
             </p>
           </div>
           <a

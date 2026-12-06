@@ -27,11 +27,13 @@ const toDockItems = (skills: Skill[]) =>
 
 import SectionWrapper from "../ui/section-wrapper";
 import ScrollingPreview from "../scrolling-preview";
+import { useLanguage } from "@/contexts/language-context";
 
 const ProjectsSection = () => {
+  const { t } = useLanguage();
   return (
     <SectionWrapper id="projects" className="max-w-7xl mx-auto md:min-h-[130vh] px-4">
-      <SectionHeader id="projects" title="Projects" />
+      <SectionHeader id="projects" title={t("projects", "title")} />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {PROJECTS.map((project) => (
           <ProjectCard key={project.id} project={project} />
@@ -43,6 +45,7 @@ const ProjectsSection = () => {
 
 const ProjectCard = ({ project }: { project: Project }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const { t } = useLanguage();
 
   return (
     <div className="flex items-center justify-center">
@@ -92,16 +95,16 @@ const ProjectCard = ({ project }: { project: Project }) => {
               <div className="shrink-0 flex items-center gap-4">
                 {project.github && project.github !== "#" && (
                   <Link href={project.github} target="_blank">
-                    <button className="group flex items-center gap-2 bg-secondary text-secondary-foreground text-sm font-medium px-4 py-1.5 rounded-full hover:bg-secondary/80 transition-colors">
-                      Source
+                    <button data-i18n className="group flex items-center gap-2 bg-secondary text-secondary-foreground text-sm font-medium px-4 py-1.5 rounded-full hover:bg-secondary/80 transition-colors">
+                      {t("projects", "source")}
                       <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </button>
                   </Link>
                 )}
                 {project.live && project.live !== "#" && (
                   <Link href={project.live} target="_blank">
-                    <button className="group flex items-center gap-2 bg-primary text-primary-foreground text-sm font-medium px-4 py-1.5 rounded-full hover:bg-primary/80 transition-colors">
-                      Visit
+                    <button data-i18n className="group flex items-center gap-2 bg-primary text-primary-foreground text-sm font-medium px-4 py-1.5 rounded-full hover:bg-primary/80 transition-colors">
+                      {t("projects", "visit")}
                       <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </button>
                   </Link>
@@ -122,16 +125,16 @@ const ProjectCard = ({ project }: { project: Project }) => {
               >
                 {project.skills.frontend?.length > 0 && (
                   <div className="flex flex-col items-center md:items-start gap-2">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
-                      Frontend
+                    <span data-i18n className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
+                      {t("projects", "frontend")}
                     </span>
                     <FloatingDock items={toDockItems(project.skills.frontend)} />
                   </div>
                 )}
                 {project.skills.backend?.length > 0 && (
                   <div className="flex flex-col items-center md:items-start gap-2">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
-                      Backend
+                    <span data-i18n className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
+                      {t("projects", "backend")}
                     </span>
                     <FloatingDock items={toDockItems(project.skills.backend)} />
                   </div>

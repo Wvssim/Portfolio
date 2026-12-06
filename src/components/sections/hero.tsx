@@ -16,9 +16,11 @@ import { FaLinkedin } from "react-icons/fa6";
 import { config } from "@/data/config";
 
 import SectionWrapper from "../ui/section-wrapper";
+import { useLanguage } from "@/contexts/language-context";
 
 const HeroSection = () => {
   const { isLoading } = usePreloader();
+  const { t } = useLanguage();
 
   return (
     <SectionWrapper id="hero" className={cn("relative w-full h-screen")}>
@@ -36,12 +38,13 @@ const HeroSection = () => {
               <div>
                 <BlurIn delay={0.7}>
                   <p
+                    data-i18n
                     className={cn(
                       "md:self-start mt-4 font-medium text-md text-slate-500 dark:text-zinc-400",
                       "cursor-default sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
                     )}
                   >
-                    Hi, I am
+                    {t("hero", "greeting")}
                     <br className="md:hidden" />
                   </p>
                 </BlurIn>
@@ -72,12 +75,13 @@ const HeroSection = () => {
                 {/* <div className="md:block hidden bg-gradient-to-r from-zinc-300/0 via-zinc-300/50 to-zinc-300/0 w-screen h-px animate-fade-right animate-glow" /> */}
                 <BlurIn delay={1.2}>
                   <p
+                    data-i18n
                     className={cn(
                       "md:self-start md:mt-4 font-medium text-md text-slate-500 dark:text-zinc-400",
                       "cursor-default sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
                     )}
                   >
-                    A Full Stack Web Developer
+                    {t("hero", "role")}
                   </p>
                 </BlurIn>
               </div>
@@ -90,7 +94,7 @@ const HeroSection = () => {
                   <BoxReveal delay={2} width="100%" >
                     <Button className="flex items-center gap-2 w-full">
                       <File size={24} />
-                      <p>Resume</p>
+                      <p data-i18n>{t("hero", "resume")}</p>
                     </Button>
                   </BoxReveal>
                 </Link>
@@ -99,10 +103,11 @@ const HeroSection = () => {
                     <TooltipTrigger asChild>
                       <Link href={"#contact"}>
                         <Button
+                          data-i18n
                           variant={"outline"}
                           className="block w-full overflow-hidden"
                         >
-                          Hire Me
+                          {t("hero", "hireMe")}
                         </Button>
                       </Link>
                     </TooltipTrigger>

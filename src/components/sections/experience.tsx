@@ -5,8 +5,10 @@ import { cn } from "@/lib/utils";
 import SectionWrapper from "../ui/section-wrapper";
 import { motion } from "motion/react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useLanguage } from "@/contexts/language-context";
 
 const ExperienceSection = () => {
+  const { t } = useLanguage();
   return (
     <SectionWrapper
       className="flex flex-col items-center justify-center min-h-[120vh] py-20"
@@ -14,8 +16,8 @@ const ExperienceSection = () => {
       <div className="w-full max-w-4xl px-4 md:px-8 mx-auto">
         <SectionHeader
           id="experience"
-          title="Experience"
-          desc="My professional journey."
+          title={t("experience", "title")}
+          desc={t("experience", "desc")}
           className="mb-12 md:mb-20 mt-0"
         />
 

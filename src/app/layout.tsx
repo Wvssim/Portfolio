@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Unbounded } from "next/font/google";
+import { Space_Grotesk, Unbounded, Cairo } from "next/font/google";
 import "./globals.css";
 import { config } from "@/data/config";
 
@@ -22,6 +22,14 @@ const spaceGroteskSans = Space_Grotesk({
 const unbounded = Unbounded({
   subsets: ["latin"],
   variable: "--font-display",
+  display: "swap",
+});
+
+/* Arabic-capable font, applied only under dir="rtl" (see globals.css) since
+ * Space Grotesk/Unbounded have no Arabic glyphs. */
+const cairo = Cairo({
+  subsets: ["arabic", "latin"],
+  variable: "--font-arabic",
   display: "swap",
 });
 
@@ -70,6 +78,7 @@ export default function RootLayout({
       className={[
         spaceGroteskSans.variable,
         unbounded.variable,
+        cairo.variable,
         "font-sans",
       ].join(" ")}
       suppressHydrationWarning

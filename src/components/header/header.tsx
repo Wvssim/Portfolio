@@ -12,6 +12,8 @@ import { Button } from "../ui/button";
 import { config } from "@/data/config";
 import OnlineUsers from "../realtime/online-users";
 import { GameTrigger } from "../game/game-trigger";
+import LanguageSwitcher from "../language-switcher";
+import { useLanguage } from "@/contexts/language-context";
 
 interface HeaderProps {
   loader?: boolean;
@@ -22,6 +24,7 @@ interface HeaderProps {
 const Header = ({ loader, githubStars }: HeaderProps) => {
   const [isActive, setIsActive] = useState<boolean>(false);
   const isHome = usePathname() === "/";
+  const { t } = useLanguage();
   return (
     <motion.header
       className={cn(
@@ -58,6 +61,7 @@ const Header = ({ loader, githubStars }: HeaderProps) => {
           </Button>
         </Link>
 
+        <LanguageSwitcher className="mr-2 hidden md:flex" />
         <FunnyThemeToggle className="w-6 h-6 mr-4 hidden md:flex" />
         {isHome && process.env.NEXT_PUBLIC_WS_URL && (
           <div className="flex items-center">
@@ -78,13 +82,14 @@ const Header = ({ loader, githubStars }: HeaderProps) => {
         >
           <div className="relative hidden md:flex items-center">
             <motion.p
+              data-i18n
               variants={opacity}
               animate={!isActive ? "open" : "closed"}
             >
-              Menu
+              {t("nav", "menu")}
             </motion.p>
-            <motion.p variants={opacity} animate={isActive ? "open" : "closed"}>
-              Close
+            <motion.p data-i18n variants={opacity} animate={isActive ? "open" : "closed"}>
+              {t("nav", "close")}
             </motion.p>
           </div>
           <div

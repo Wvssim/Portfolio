@@ -33,14 +33,14 @@
       text-decoration: none;
       color: hsl(var(--foreground));
       position: absolute;
-      left: 0;
+      inset-inline-start: 0;
     }
 
     .shopContainer {
       display: flex;
       gap: 30px;
       position: absolute;
-      right: 0;
+      inset-inline-end: 0;
 
       .shop {
         display: none;

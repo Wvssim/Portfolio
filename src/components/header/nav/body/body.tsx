@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import FunnyThemeToggle from "@/components/theme/funny-theme-toggle";
+import LanguageSwitcher from "@/components/language-switcher";
+import { useLanguage } from "@/contexts/language-context";
 
 interface SelectedLink {
   isActive: boolean;
@@ -27,6 +29,7 @@ export default function Body({
   setIsActive,
 }: BodyProps) {
   const params = useParams();
+  const { t, locale } = useLanguage();
   const [currentHref, setCurrentHref] = useState("/");
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -56,9 +59,11 @@ export default function Body({
 
   return (
     <div className={cn(styles.body, "flex flex-col items-end md:flex-row")}>
+      <LanguageSwitcher className="mr-2 flex md:hidden" />
       <FunnyThemeToggle className="w-6 h-6 mr-6 flex md:hidden" />
       {links.map((link, index) => {
-        const { title, href, target } = link;
+        const { title, titleKey, href, target } = link;
+        const label = titleKey ? t("nav", titleKey) : title;
 
         return (
           <Link
@@ -68,6 +73,7 @@ export default function Body({
             className="cursor-can-hover rounded-lg"
           >
             <motion.p
+              data-i18n
               className={cn(
                 "font-display rounded-lg",
                 currentHref !== href ? "text-muted-foreground" : "underline"
@@ -82,7 +88,9 @@ export default function Body({
                   : "closed"
               }
             >
-              {getChars(title)}
+              {/* Per-character animation relies on Latin script segmentation
+               * and breaks Arabic letter shaping, so it's Latin-only. */}
+              {locale === "ar" ? label : getChars(label)}
             </motion.p>
           </Link>
         );

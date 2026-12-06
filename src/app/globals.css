@@ -250,3 +250,13 @@ html[data-motion="off"] *::after {
     scroll-behavior: auto !important;
   }
 }
+
+/* Arabic (dir="rtl"): translated chrome text switches to an Arabic-capable
+ * font and flows right-to-left. Only the translated section scaffolding —
+ * not every component's directional spacing — is covered by this pass.
+ * Alignment (text-center/text-left/text-right) is left to each component's
+ * own classes, via Tailwind's `rtl:` variant where it needed to flip. */
+html[dir="rtl"] [data-i18n] {
+  font-family: var(--font-arabic), var(--font-sans);
+  direction: rtl;
+}
