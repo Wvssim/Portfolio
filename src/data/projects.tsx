@@ -47,106 +47,32 @@ export const PROJECTS: Project[] = [
     live: "https://swhnegoce.ma",
   },
   {
-    id: "smart-irrigation",
-    category: "IoT · Hardware · 2025",
-    title: "Smart Irrigation System",
-    src: withBasePath("/assets/projects-screenshots/smart-irrigation.jpg"),
+    id: "oulad-bi",
+    category: "Data · Business Intelligence · 2026",
+    title: "OULAD BI",
+    src: withBasePath("/assets/projects-screenshots/oulad-bi.jpg"),
     screenshots: [],
     skills: {
-      frontend: [s(SkillNames.CHARTJS)],
-      backend: [s(SkillNames.PYTHON), s(SkillNames.FLASK), s(SkillNames.MONGODB), s(SkillNames.MICROPYTHON)],
+      frontend: [s(SkillNames.POWERBI)],
+      backend: [s(SkillNames.PYTHON), s(SkillNames.POSTGRES)],
     },
     content: (
       <>
         <p>
-          Real-time soil humidity monitoring with BBC Micro:bit sensors
-          feeding a Flask/Python REST API.
+          A full BI pipeline over the OULAD dataset (7 source tables, one
+          with 10.7M+ rows): raw → staging → a Kimball-style dimensional
+          warehouse in PostgreSQL, feeding interactive Power BI dashboards.
         </p>
         <p>
-          Readings are stored in MongoDB with TTL collections and visualized
-          on a Chart.js dashboard — full hardware-to-software integration.
+          Built to run end-to-end on a 16GB laptop — DuckDB for profiling,
+          dbt-core for staging-to-warehouse transformations, and DAX
+          measures tracking success, dropout, engagement and grades.
         </p>
       </>
     ),
-    github: "https://github.com/Wvssim/Smart-Irrigation-System-iot",
-    live: "https://wvssim.github.io/Smart-Irrigation-System-iot/",
-  },
-  {
-    id: "emsi-chatbot",
-    category: "AI · RAG Pipeline · 2025",
-    title: "EMSI Chatbot",
-    src: withBasePath("/assets/projects-screenshots/emsi-chatbot.jpg"),
-    screenshots: [],
-    skills: {
-      frontend: [s(SkillNames.STREAMLIT)],
-      backend: [s(SkillNames.PYTHON), s(SkillNames.LANGCHAIN)],
-    },
-    content: (
-      <>
-        <p>
-          A retrieval-augmented generation assistant that answers questions
-          over PDF course material.
-        </p>
-        <p>
-          Full RAG pipeline: PDF ingestion, LangChain, ChromaDB embeddings,
-          and Groq inference, served through a Streamlit UI for real-time
-          document querying.
-        </p>
-      </>
-    ),
-    github: "https://github.com/Wvssim/Emsi-rag-assistant",
-    live: "https://wvssim.github.io/Emsi-rag-assistant/",
-  },
-  {
-    id: "luminos-cinemas",
-    category: "Full-Stack · 2026",
-    title: "Luminos Cinémas",
-    src: withBasePath("/assets/projects-screenshots/luminos-cinemas.jpg"),
-    screenshots: [],
-    skills: {
-      frontend: [s(SkillNames.NEXTJS), s(SkillNames.TS), s(SkillNames.TAILWIND)],
-      backend: [s(SkillNames.SUPABASE), s(SkillNames.POSTGRES), s(SkillNames.STRIPE), s(SkillNames.LANGCHAIN)],
-    },
-    content: (
-      <>
-        <p>
-          A cinema booking platform: pick a showtime and seat on an
-          interactive floor plan, pay with Stripe, and get a QR-coded ticket.
-        </p>
-        <p>
-          Back-office runs on PostgreSQL with live indicators, plus a
-          Groq-powered RAG assistant for support.
-        </p>
-      </>
-    ),
-    github: "https://github.com/Wvssim/luminos-cinemas",
-    live: "https://wvssim.github.io/luminos-cinemas/",
-  },
-  {
-    id: "flagguesseur",
-    category: "Mobile · Android · 2024",
-    title: "FlagGuesseur",
-    src: withBasePath("/assets/projects-screenshots/flagguesseur.png"),
-    screenshots: [],
-    skills: {
-      frontend: [s(SkillNames.KOTLIN)],
-      backend: [],
-    },
-    content: (
-      <>
-        <p>
-          A native Android geography quiz game — guess the country from its
-          flag.
-        </p>
-        <p>
-          Built in Kotlin with a clean architecture and smooth UX, covering
-          flags from around the world.
-        </p>
-      </>
-    ),
-    github: "https://github.com/Wvssim/FlagGuesseur",
-  },
-  {
+    github: "https://github.com/Wvssim/oulad-bi",
+    live: "https://wvssim.github.io/oulad-bi/",
+  },  {
     id: "cdc-streaming-pipeline",
     category: "Java EE · Microservices · 2026",
     title: "CDC Streaming Pipeline",
@@ -174,6 +100,31 @@ export const PROJECTS: Project[] = [
       </>
     ),
     github: "https://github.com/Wvssim/cdc-streaming-pipeline",
+  },
+  {
+    id: "luminos-cinemas",
+    category: "Full-Stack · 2026",
+    title: "Luminos Cinémas",
+    src: withBasePath("/assets/projects-screenshots/luminos-cinemas.jpg"),
+    screenshots: [],
+    skills: {
+      frontend: [s(SkillNames.NEXTJS), s(SkillNames.TS), s(SkillNames.TAILWIND)],
+      backend: [s(SkillNames.SUPABASE), s(SkillNames.POSTGRES), s(SkillNames.STRIPE), s(SkillNames.LANGCHAIN)],
+    },
+    content: (
+      <>
+        <p>
+          A cinema booking platform: pick a showtime and seat on an
+          interactive floor plan, pay with Stripe, and get a QR-coded ticket.
+        </p>
+        <p>
+          Back-office runs on PostgreSQL with live indicators, plus a
+          Groq-powered RAG assistant for support.
+        </p>
+      </>
+    ),
+    github: "https://github.com/Wvssim/luminos-cinemas",
+    live: "https://wvssim.github.io/luminos-cinemas/",
   },
   {
     id: "iso8583-jmeter-loadtest",
@@ -229,30 +180,78 @@ export const PROJECTS: Project[] = [
     github: "https://github.com/Wvssim/ESP32-MQTT-Android-Alert",
   },
   {
-    id: "oulad-bi",
-    category: "Data · Business Intelligence · 2026",
-    title: "OULAD BI",
-    src: withBasePath("/assets/projects-screenshots/oulad-bi.jpg"),
+    id: "smart-irrigation",
+    category: "IoT · Hardware · 2025",
+    title: "Smart Irrigation System",
+    src: withBasePath("/assets/projects-screenshots/smart-irrigation.jpg"),
     screenshots: [],
     skills: {
-      frontend: [s(SkillNames.POWERBI)],
-      backend: [s(SkillNames.PYTHON), s(SkillNames.POSTGRES)],
+      frontend: [s(SkillNames.CHARTJS)],
+      backend: [s(SkillNames.PYTHON), s(SkillNames.FLASK), s(SkillNames.MONGODB), s(SkillNames.MICROPYTHON)],
     },
     content: (
       <>
         <p>
-          A full BI pipeline over the OULAD dataset (7 source tables, one
-          with 10.7M+ rows): raw → staging → a Kimball-style dimensional
-          warehouse in PostgreSQL, feeding interactive Power BI dashboards.
+          Real-time soil humidity monitoring with BBC Micro:bit sensors
+          feeding a Flask/Python REST API.
         </p>
         <p>
-          Built to run end-to-end on a 16GB laptop — DuckDB for profiling,
-          dbt-core for staging-to-warehouse transformations, and DAX
-          measures tracking success, dropout, engagement and grades.
+          Readings are stored in MongoDB with TTL collections and visualized
+          on a Chart.js dashboard — full hardware-to-software integration.
         </p>
       </>
     ),
-    github: "https://github.com/Wvssim/oulad-bi",
-    live: "https://wvssim.github.io/oulad-bi/",
+    github: "https://github.com/Wvssim/Smart-Irrigation-System-iot",
+    live: "https://wvssim.github.io/Smart-Irrigation-System-iot/",
+  },
+  {
+    id: "emsi-chatbot",
+    category: "AI · RAG Pipeline · 2025",
+    title: "EMSI Chatbot",
+    src: withBasePath("/assets/projects-screenshots/emsi-chatbot.jpg"),
+    screenshots: [],
+    skills: {
+      frontend: [s(SkillNames.STREAMLIT)],
+      backend: [s(SkillNames.PYTHON), s(SkillNames.LANGCHAIN)],
+    },
+    content: (
+      <>
+        <p>
+          A retrieval-augmented generation assistant that answers questions
+          over PDF course material.
+        </p>
+        <p>
+          Full RAG pipeline: PDF ingestion, LangChain, ChromaDB embeddings,
+          and Groq inference, served through a Streamlit UI for real-time
+          document querying.
+        </p>
+      </>
+    ),
+    github: "https://github.com/Wvssim/Emsi-rag-assistant",
+    live: "https://wvssim.github.io/Emsi-rag-assistant/",
+  },
+  {
+    id: "flagguesseur",
+    category: "Mobile · Android · 2024",
+    title: "FlagGuesseur",
+    src: withBasePath("/assets/projects-screenshots/flagguesseur.png"),
+    screenshots: [],
+    skills: {
+      frontend: [s(SkillNames.KOTLIN)],
+      backend: [],
+    },
+    content: (
+      <>
+        <p>
+          A native Android geography quiz game — guess the country from its
+          flag.
+        </p>
+        <p>
+          Built in Kotlin with a clean architecture and smooth UX, covering
+          flags from around the world.
+        </p>
+      </>
+    ),
+    github: "https://github.com/Wvssim/FlagGuesseur",
   },
 ];
