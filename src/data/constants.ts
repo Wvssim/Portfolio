@@ -226,6 +226,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Lightweight REST APIs for sensor and IoT data.",
     color: "#ffffff",
     icon: "https://cdn.simpleicons.org/flask/ffffff",
+    keyboardIcon: "/assets/keyboard/logos/flask.svg",
   },
   [SkillNames.CHARTJS]: {
     id: 20,
@@ -234,6 +235,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Real-time dashboards for sensor and metrics data.",
     color: "#ff6384",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chartjs/chartjs-original.svg",
+    keyboardIcon: "/assets/keyboard/logos/chartjs.svg",
   },
   [SkillNames.STREAMLIT]: {
     id: 21,
@@ -242,6 +244,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Quick interactive UIs for Python data and AI tools.",
     color: "#ff4b4b",
     icon: "https://cdn.simpleicons.org/streamlit/FF4B4B",
+    keyboardIcon: "/assets/keyboard/logos/streamlit.svg",
   },
   [SkillNames.STRIPE]: {
     id: 22,
@@ -250,6 +253,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Payment flows for checkout and bookings.",
     color: "#635bff",
     icon: "https://cdn.simpleicons.org/stripe/635BFF",
+    keyboardIcon: "/assets/keyboard/logos/stripe.svg",
   },
   [SkillNames.SUPABASE]: {
     id: 23,
@@ -258,6 +262,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Postgres, auth and row-level security, managed.",
     color: "#3ecf8e",
     icon: "https://cdn.simpleicons.org/supabase/3ECF8E",
+    keyboardIcon: "/assets/keyboard/logos/supabase.svg",
   },
   [SkillNames.MICROPYTHON]: {
     id: 24,
@@ -266,6 +271,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription: "Firmware for BBC micro:bit sensor nodes.",
     color: "#2b2728",
     icon: "https://cdn.simpleicons.org/micropython/ffffff",
+    keyboardIcon: "/assets/keyboard/logos/micropython.svg",
   },
 };
 
