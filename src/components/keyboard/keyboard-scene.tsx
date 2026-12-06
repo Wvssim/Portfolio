@@ -41,7 +41,7 @@ const SCENE_STYLE: CSSProperties = {
 
 export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
   const { isLoading, bypassLoading } = usePreloader();
-  const { t } = useLanguage();
+  const { t, dir } = useLanguage();
   const api = useRef<ChibiSceneApi>(null);
   const failed = useRef(false);
   const motion = useRef<ReturnType<typeof createKeyboardMotion> | null>(null);
@@ -53,7 +53,7 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
   const playSound = useKeyboardSounds();
   const scene = useMemo(() => createKeyboardScene(Object.values(SKILLS).map((skill) => ({
     ...skill, icon: withBasePath(skill.keyboardIcon ?? skill.icon),
-  })), 6, toBakedLabel(t("skills", "keyboardDefaultLabel"), t("skills", "keyboardDefaultDesc"))), [t]);
+  })), 6, toBakedLabel(t("skills", "keyboardDefaultLabel"), t("skills", "keyboardDefaultDesc")), dir === "rtl"), [t, dir]);
   const { settings: graphics, markActive } = useAdaptiveGraphics(ready && !isLoading);
   const { shadows, softShadows, ao, bloom, lighting } = graphics;
   const environment = useMemo(() => ({
@@ -98,16 +98,19 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
       heldKeys.current.push(key);
     }
     // latest still-held key wins; none held -> back to default prompt
+    // (there is no default prompt in RTL — see scene.ts's defaultLabelId)
     const shown = heldKeys.current.at(-1) ?? null;
-    const labelId = shown?.labelId ?? scene.defaultLabelId;
-    if (labelId !== (visibleLabel.current ?? scene.defaultLabelId)) {
-      api.current?.setNodeVisible(visibleLabel.current ?? scene.defaultLabelId, false);
-      api.current?.setNodeVisible(labelId, true);
+    const fallbackId = dir === "rtl" ? null : scene.defaultLabelId;
+    const labelId = shown?.labelId ?? fallbackId;
+    const prevId = visibleLabel.current ?? fallbackId;
+    if (labelId !== prevId) {
+      if (prevId) api.current?.setNodeVisible(prevId, false);
+      if (labelId) api.current?.setNodeVisible(labelId, true);
     }
     visibleLabel.current = shown?.labelId ?? null;
     setSelected(shown?.skill ?? null);
     playSound(pressed);
-  }), [input, scene, playSound, markActive, ready, isLoading, recordPress]);
+  }), [input, scene, playSound, markActive, ready, isLoading, recordPress, dir]);
 
   const onPointerEvent = useCallback((event: ScenePointerEvent) => {
     const pointer = `pointer:${event.pointerId}`;
@@ -159,11 +162,11 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
   useEffect(() => {
     if (!ready) return;
     // Restore the selected label if the runtime remounts.
-    const active = visibleLabel.current ?? scene.defaultLabelId;
+    const active = visibleLabel.current ?? (dir === "rtl" ? null : scene.defaultLabelId);
     for (const id of [scene.defaultLabelId, ...scene.keys.map((key) => key.labelId)]) {
       api.current?.setNodeVisible(id, id === active);
     }
-  }, [ready, loadVersion, scene]);
+  }, [ready, loadVersion, scene, dir]);
 
   useEffect(() => {
     const down = (event: KeyboardEvent) => {

@@ -54,7 +54,8 @@ export const KEYBOARD_MODEL_URL = `${BASE_PATH}/assets/keyboard/keycaps.glb`;
 export function createKeyboardScene(
   skills: readonly KeyboardSkill[],
   columns = 6,
-  defaultLabel: { title: string; desc: string } = { title: "Explore my skills", desc: "Hover, tap, or press a key" }
+  defaultLabel: { title: string; desc: string } = { title: "Explore my skills", desc: "Hover, tap, or press a key" },
+  rtl = false
 ): KeyboardScene {
   if (!skills.length || skills.length > 96) throw new RangeError("Choose between 1 and 96 keyboard skills");
   if (!Number.isInteger(columns) || columns < 1 || columns > 12) throw new RangeError("Keyboard columns must be between 1 and 12");
@@ -151,7 +152,12 @@ export function createKeyboardScene(
     return id;
   };
   const defaultLabelId = label(defaultLabel.title, defaultLabel.desc);
-  doc.nodes[defaultLabelId].visible = true;
+  // This idle flourish is always Latin/ASCII text (see defaultLabel's font
+  // constraint above) sitting fixed to one side of the keyboard; the fixed
+  // camera angle means it can't be mirrored to the other side for RTL
+  // without going off-frame, so it's hidden entirely rather than left as a
+  // stray English fragment next to an Arabic page.
+  doc.nodes[defaultLabelId].visible = !rtl;
   const keys = skills.map((skill, index): KeyboardKey => {
     // separate groups let placement, motion, and presses compose
     const slot = group(`Slot ${skill.name}`, layout, [
